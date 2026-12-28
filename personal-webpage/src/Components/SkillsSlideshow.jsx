@@ -49,6 +49,8 @@ function SkillsSlideshow() {
 		let target = null;
 		if (e.key === 'ArrowRight') target = (index + 1) % skillsData.length;
 		if (e.key === 'ArrowLeft') target = (index - 1 + skillsData.length) % skillsData.length;
+		if (e.key === 'Home') target = 0;
+		if (e.key === 'End') target = skillsData.length - 1;
 		if (target === null) return;
 		e.preventDefault();
 		userGo(() => goTo(() => target));
@@ -70,7 +72,7 @@ function SkillsSlideshow() {
 					{skillsData.map((cat, i) => (
 						<button
 							key={cat.category}
-							ref={(el) => (tabRefs.current[i] = el)}
+							ref={(el) => { tabRefs.current[i] = el; }}
 							type="button"
 							role="tab"
 							id={`skills-tab-${i}`}
@@ -110,7 +112,7 @@ function SkillsSlideshow() {
 
 				{autoplay && (
 					<div className="skills-progress" aria-hidden="true">
-						<span key={`${index}-${paused}`} className={paused ? 'paused' : ''} style={{ animationDuration: `${AUTOPLAY_MS}ms` }} />
+						<span key={`${index}`} className={paused ? 'paused' : ''} style={{ animationDuration: `${AUTOPLAY_MS}ms` }} />
 					</div>
 				)}
 			</div>

@@ -19,7 +19,10 @@ function LazyVideo({ src, poster, label, className }) {
       { threshold: 0.25 }
     );
     io.observe(video);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      video.pause();
+    };
   }, []);
 
   return (

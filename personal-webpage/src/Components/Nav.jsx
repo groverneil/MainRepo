@@ -11,7 +11,7 @@ export const SECTIONS = [
     { id: 'skills', label: 'Skills' },
     { id: 'contact', label: 'Contact' },
 ];
-const SECTION_IDS = SECTIONS.map((s) => s.id);
+const SECTION_IDS = SECTIONS.map((s) => s.id); // module scope (hoisted outside component)
 
 function NavigationBar ({ theme, toggleTheme }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +20,7 @@ function NavigationBar ({ theme, toggleTheme }) {
     const hamburgerRef = useRef(null);
 
     const toggleMenu = () => {
-        setIsOpen(!isOpen);
+        setIsOpen((v) => !v);
     };
 
     const closeMenu = () => {
@@ -62,7 +62,7 @@ function NavigationBar ({ theme, toggleTheme }) {
 
     return (
         <nav className="navig" aria-label="Main">
-            <a href="#top" className="brand" aria-label="Neil Grover, back to top">
+            <a href="#top" className="brand" aria-label={`${profile.name}, back to top`}>
                 <span className="brand-mark">NG</span>
                 <span className="brand-name">{profile.name}</span>
             </a>
@@ -80,7 +80,7 @@ function NavigationBar ({ theme, toggleTheme }) {
                             href={`#${id}`}
                             onClick={closeMenu}
                             className={active === id ? 'active' : undefined}
-                            aria-current={active === id ? 'true' : undefined}
+                            aria-current={active === id ? 'page' : undefined}
                         >
                             {label}
                         </a>
@@ -109,7 +109,7 @@ function NavigationBar ({ theme, toggleTheme }) {
                     ref={hamburgerRef}
                     className={`hamburger ${isOpen ? 'open' : ''}`}
                     onClick={toggleMenu}
-                    aria-label="Toggle menu"
+                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
                     aria-expanded={isOpen}
                     aria-controls="nav-menu"
                 >

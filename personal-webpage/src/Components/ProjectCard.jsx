@@ -5,7 +5,7 @@ import { ExternalIcon, GitHubIcon } from './Icons';
 // Small theme-aware bar chart (0-1 scale) for headline metrics.
 function MetricBars({ chart, label }) {
     return (
-        <figure className="metric-chart" role="img" aria-label={label}>
+        <figure className="metric-chart" aria-label={label}>
             <figcaption className="metric-title">{chart.title}</figcaption>
             <div className="metric-rows">
                 {chart.bars.map((b) => (
@@ -63,7 +63,7 @@ function ProjectCard({ project }) {
                 <p className="project-summary">{summary}</p>
                 <ul className="project-bullets">
                     {bullets.map((b) => (
-                        <li key={b.slice(0, 32)}>{b}</li>
+                        <li key={b}>{b}</li>
                     ))}
                 </ul>
                 <Tags items={tags} />

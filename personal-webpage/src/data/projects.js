@@ -11,26 +11,27 @@ export const featured = [
     date: 'Nov 2026',
     badge: 'Team project',
     summary:
-      'Detects and diagnoses attacks on LLM agents across the LLM, A2A and MCP hops, then helps the agent recover.',
+      'End-to-end resilience and integrity layer for banking LLM agents: monitors are one component in a larger hardening, mandate-binding, and rollback system designed to maximize task correctness, eliminate silent failures, and minimize hard failures with low overhead.',
     bullets: [
-      'Simulator that generates labeled agent tool-call traces with attacks injected at 3 hops.',
-      'MLP, logistic-regression, kNN, gradient-boosting and stacking monitors: attack-cause macro-F1 0.68 → 0.98.',
-      'Hardened MCP tool calls with request/response signing, write-only audit logs and telemetry.',
+      'Layered defense combining MCP request/response signing, single-use signed mandates, and majority-vote tool-call monitors (with SQLite state-store rollback).',
+      'On hard tasks, lifted mean task correctness 43.2% → 85.6% (hard3 → hard6) and cut silent failures 55.1% → 4.2% (down to 0.0% in same-seed GLM runs).',
+      'Same-seed GLM ablation showed signed mandate binding + retry moved correctness from 70.0% → 92.5% while holding hard failures low (7.5%).',
     ],
-    tags: ['Python', 'PyTorch', 'scikit-learn', 'MCP', 'A2A', 'Parquet'],
+    tags: ['Python', 'PyTorch', 'scikit-learn', 'SQLite', 'MCP', 'A2A'],
     links: { github: 'https://github.com/Ion2134/CSE291A_Project5' },
-    // Attack-cause macro-F1 from the repo's sweep summaries
-    // (sim/testing/results/<sweep>/summary/results.csv). Results are still
-    // WIP: update these when the final sweep is chosen.
+    // Mean task_correct_rate across hard-task runs (baseline.json):
+    //   unprotected: hard3-* (9 runs) = 0.432
+    //   no mandate binding: recovery-triton-teammate = 0.700
+    //   full recovery + mandate binding: hard6-* (4 runs) = 0.856
     chart: {
-      title: 'Attack-cause macro-F1',
+      title: 'Task correctness (hard tasks)',
       bars: [
-        { label: 'Naive baseline', note: 'majority-class guess', value: 0.27, kind: 'naive' },
-        { label: 'First monitor', note: 'MLP', value: 0.68 },
-        { label: 'Final monitor', note: 'LogReg + memory features', value: 0.98, kind: 'best' },
+        { label: 'Unprotected', note: 'hard3 mean (9 runs)', value: 0.43, kind: 'naive' },
+        { label: 'Hardening + monitors', note: 'no mandate binding', value: 0.70 },
+        { label: 'Full recovery', note: 'hard6 mean (4 runs)', value: 0.86, kind: 'best' },
       ],
     },
-    mediaAlt: 'Bar chart of attack-cause macro-F1: naive baseline 0.27, first monitor 0.68, final monitor 0.98',
+    mediaAlt: 'Bar chart of task correctness on hard tasks: unprotected 0.43, hardening plus monitors 0.70, full recovery 0.86',
   },
   {
     title: "N×N Rubik's Cube Solver",
