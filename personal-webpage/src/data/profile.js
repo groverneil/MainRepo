@@ -9,9 +9,8 @@ const profile = {
   location: 'San Diego, CA',
   headshot,
   bio: [
-    "I'm a software engineer who likes solving hard problems by pairing practical AI with solid engineering—building tools that are reliable enough to actually make people's day-to-day easier.",
-    "Most recently I interned at IBM on alert routing over Kafka and Flink, spent a year and a half as an AI engineer at Zyra AI, and trained diffusion models on supercomputers at UC Santa Cruz's TACS Lab.",
-    "I recently finished my M.S. in Computer Science at UC San Diego. My latest side project solves a Rubik's cube of any size.",
+    "I'm a full-stack engineer who just finished my M.S. in CS at UC San Diego, specializing in AI. Working across startups, big enterprise teams, and a research lab taught me how to switch gears fast: shipping product when there's no playbook, building for scale when reliability actually matters, and digging into the math when a problem needs more than a wrapper.",
+    "Most of what I build tries to blend AI quietly into everyday software instead of bolting on another chatbot. Day to day, I live in AI-native tools like Claude Code, Cursor, Gemini, and LM Studio, and I spend plenty of my own time tinkering with local LLM setups to see how far I can push them.",
   ],
   links: {
     email: 'mailto:groverneil25@gmail.com',
