@@ -1,3 +1,3 @@
 [submodule "splash-autoload"]
 	path = splash-autoload
-	url = /Users/neilgrover/Documents/personal_repo/splash-autoload
+	url = git@github.com:groverneil/splash_autoload.git
